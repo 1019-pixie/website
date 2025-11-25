@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistem Informasi - Universitas Tanjungpura</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --color-primary: #004aad; 
+      --color-primary-dark: #002a66; 
+      --color-accent: #00d4ff; 
+      
+    
+      --color-bg: #f4f7f9; 
+      --color-surface: #ffffff;
+      
+      --color-text-heading: #1a202c; 
+      --color-text-body: #4a5568; 
+      --color-text-light: #ffffff;
+      
+      --color-border: #e2e8f0;
+      --shadow-sm: 0 2px 4px rgba(0,0,0,0.02);
+      --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -1px rgba(0,0,0,0.03);
+      --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.05), 0 4px 6px -2px rgba(0,0,0,0.02);
+      --shadow-hover: 0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
+      
+      --font-heading: 'Poppins', sans-serif;
+      --font-body: 'Inter', sans-serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      background: var(--color-bg);
+      color: var(--color-text-body);
+      line-height: 1.7;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--font-heading);
+      color: var(--color-text-heading);
+      line-height: 1.3;
+    }
+
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 24px;
+    }
+
+    header {
+      background: rgba(255, 255, 255, 0.95); 
+      backdrop-filter: blur(10px); 
+      padding: 1rem 0;
+      box-shadow: var(--shadow-sm);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+      transition: all 0.3s ease;
+    }
+
+    header .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    header img {
+      height: 45px; 
+    }
+
+    header .logo-text {
+      font-family: var(--font-heading);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--color-primary);
+      letter-spacing: -0.5px;
+    }
+
+    header nav ul {
+      list-style: none;
+      display: flex;
+      gap: 5px;
+    }
+
+    header nav ul li a {
+      text-decoration: none;
+      color: var(--color-text-body);
+      font-weight: 500;
+      font-size: 0.95rem;
+      padding: 8px 16px;
+      border-radius: 50px;
+      transition: all 0.3s ease;
+    }
+
+    header nav ul li a:hover {
+      color: var(--color-primary);
+      background: rgba(0, 74, 173, 0.05);
+    }
+
+    header nav ul li a.active {
+      color: var(--color-text-light);
+      background: var(--color-primary);
+      font-weight: 600;
+      box-shadow: 0 4px 10px rgba(0, 74, 173, 0.3);
+    }
+    
+    
+    main { flex: 1; }
+
+    main section {
+      padding: 6rem 0;
+    }
+    
+  
+    .section-hero {
+      background: linear-gradient(135deg, rgba(0, 35, 85, 0.9), rgba(0, 74, 173, 0.8)), url('beranda.jpg') no-repeat center center/cover;
+      color: var(--color-text-light);
+      padding: 8rem 0 10rem 0; 
+      text-align: center;
+      position: relative;
+    }
+    
+    .section-hero h1 {
+      font-size: 3.5rem;
+      color: var(--color-text-light);
+      margin-bottom: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+
+    .section-hero p {
+      font-size: 1.25rem;
+      margin-bottom: 2.5rem;
+      opacity: 0.95;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+      font-weight: 400;
+    }
+    
+    
+    .section-title-wrapper {
+        text-align: center;
+        margin-bottom: 4rem;
+    }
+    
+    h2 {
+      font-size: 2.25rem;
+      color: var(--color-primary-dark);
+      margin-bottom: 1rem;
+      position: relative;
+      display: inline-block;
+    }
+    
+    
+    h2::after {
+        content: '';
+        display: block;
+        width: 60px;
+        height: 4px;
+        background: var(--color-accent);
+        margin: 8px auto 0;
+        border-radius: 2px;
+    }
+    
+    .section-subtitle {
+        text-align: center;
+        max-width: 700px;
+        margin: 0 auto;
+        font-size: 1.1rem;
+        color: var(--color-text-body);
+    }
+
+    
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+    }
+    
+    .card-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+    }
+
+    .card {
+      background: var(--color-surface);
+      border-radius: 16px; 
+      box-shadow: var(--shadow-md);
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+      border: 1px solid rgba(255,255,255,0.5);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--color-border);
+    }
+    
+    .card-content {
+      padding: 28px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card h3 {
+      font-size: 1.25rem;
+      margin-top: 0;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+      color: var(--color-text-body);
+    }
+
+    .card .tag {
+      display: inline-block;
+      background: rgba(0, 212, 255, 0.1); 
+      color: #0088cc;
+      padding: 6px 14px;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      align-self: flex-start;
+    }
+
+    .card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    
+    .card:hover img {
+        transform: scale(1.05);
+    }
+    
+    /* === 5. Form & Components === */
+    .form-box {
+      background: var(--color-surface);
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: var(--shadow-lg);
+    }
+    
+    .form-group { margin-bottom: 20px; }
+
+    .form-group label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      display: block;
+      color: var(--color-text-heading);
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 14px 18px;
+      border: 2px solid var(--color-border);
+      border-radius: 10px;
+      font-size: 1rem;
+      font-family: var(--font-body);
+      transition: all 0.3s;
+      background: #f9fafb;
+    }
+    
+    .form-group input:focus,
+    .form-group textarea:focus {
+        border-color: var(--color-primary);
+        background: #fff;
+        outline: none;
+        box-shadow: 0 0 0 4px rgba(0, 74, 173, 0.1);
+    }
+
+    .btn {
+      padding: 14px 32px;
+      background: var(--color-primary);
+      color: var(--color-text-light);
+      border: none;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 600;
+      font-family: var(--font-heading);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+      box-shadow: 0 4px 15px rgba(0, 74, 173, 0.3);
+    }
+    
+    .btn:hover {
+      transform: translateY(-2px);
+      background: var(--color-primary-dark);
+      box-shadow: 0 8px 20px rgba(0, 74, 173, 0.4);
+    }
+    
+    .btn-accent {
+        background: var(--color-accent);
+        color: #fff;
+        box-shadow: 0 4px 15px rgba(0, 212, 255, 0.3);
+    }
+    .btn-accent:hover {
+        background: #00b8e6;
+        box-shadow: 0 8px 20px rgba(0, 212, 255, 0.4);
+    }
+
+    /* === 6. Footer === */
+    footer {
+      background: var(--color-primary-dark);
+      color: var(--color-text-light);
+      text-align: center;
+      padding: 4rem 2rem;
+      margin-top: auto;
+    }
+    
+    footer p {
+      opacity: 0.7;
+      font-size: 0.9rem;
+    }
+
+    /* === 7. Profil (Tabs & Content) === */
+    .profil-tabs {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        margin-bottom: 40px;
+        flex-wrap: wrap;
+    }
+    
+    .tab-btn {
+        padding: 12px 28px;
+        background: transparent;
+        border: 2px solid var(--color-border);
+        color: var(--color-text-body);
+        border-radius: 50px;
+        font-weight: 600;
+        font-family: var(--font-heading);
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+    
+    .tab-btn.active, .tab-btn:hover {
+        background: var(--color-primary);
+        color: var(--color-text-light);
+        border-color: var(--color-primary);
+    }
+    
+    .tab-content {
+        display: none;
+        background: var(--color-surface);
+        padding: 50px;
+        border-radius: 20px;
+        box-shadow: var(--shadow-lg);
+        animation: slideUp 0.5s ease;
+    }
+    .tab-content.active { display: block; }
+    
+    @keyframes slideUp {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* === 8. Prospek Kerja (Updated) === */
+    .prospek-card {
+      text-align: center;
+      border-top: 5px solid var(--color-primary);
+    }
+    .prospek-card-icon {
+      font-size: 2.5rem;
+      background: rgba(0, 74, 173, 0.08);
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+      color: var(--color-primary);
+    }
+    
+    /* === 9. HMSI CTA === */
+    #hmsi {
+      background: linear-gradient(rgba(0, 42, 102, 0.9), rgba(0, 42, 102, 0.9)), url('beranda.jpg') fixed center/cover;
+      text-align: center;
+      padding: 7rem 0;
+    }
+    #hmsi h2 { color: #fff; border-color: var(--color-accent); }
+    #hmsi p { color: rgba(255,255,255,0.9); font-size: 1.2rem; margin-bottom: 2.5rem; }
+    
+    /* === 10. Dosen Card === */
+    .dosen-card {
+      text-align: center;
+      padding-top: 40px;
+      border-top: none;
+    }
+    .dosen-foto {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 20px;
+      border: 4px solid var(--color-surface);
+      box-shadow: var(--shadow-md);
+    }
+    .dosen-keahlian {
+      color: var(--color-primary);
+      font-weight: 600;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 5px;
+      display: block;
+    }
+
+    /* === 11. Responsive === */
+    @media (max-width: 768px) {
+      header nav { display: none; } /* Menu mobile sederhana */
+      .section-hero h1 { font-size: 2.2rem; }
+      .kontak-layout, .card-grid-4 { grid-template-columns: 1fr; }
+      .tab-content { padding: 25px; }
+    }
+  </style>
+</head>
+<body>
+  
+  <header>
+    <div class="container">
+      <a href="#" class="logo" id="logo-link">
+        <img src="logosisfo.png" alt="Logo SISFO" />
+        <span class="logo-text">Sistem Informasi</span>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="#beranda" id="menu-beranda" class="active">Beranda</a></li>
+          <li><a href="#profil" id="menu-profil">Profil</a></li>
+          <li><a href="#" id="menu-kurikulum">Kurikulum</a></li>
+          <li><a href="#" id="menu-dosen">Dosen</a></li>
+          <li><a href="#" id="menu-prestasi">Prestasi</a></li>
+          <li><a href="#kontak" id="menu-kontak">Kontak</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content-area">
+    </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2025 Program Studi Sistem Informasi, Universitas Tanjungpura.</p>
+      <p style="margin-top: 10px; font-size: 0.85rem; opacity: 0.5;">Professional Academic Portal</p>
+    </div>
+  </footer>
+
+  <script>
+    
+    const dataDosen = [
+        { nama: "Renny Puspita Sari, S.T., M.T", keahlian: "Ketua Jurusan", email: "rennypspt@untan.ac.id", foto: "bureni.jpg" },
+        { nama: "Ibnur Rusi, S.Kom., M.M", keahlian: "Sekretaris Jurusan", email: "ibnurrusi@untan.ac.id", foto: "pakibnur.jpg" },
+        { nama: "Nurul Mutiah, S.T., M.T", keahlian: "Manajemen SI", email: "nurulmth@untan.ac.id", foto: "bunurul.jpeg" },
+        { nama: "Dian Prawira, S.T., M.Eng", keahlian: "Rekayasa Perangkat Lunak", email: "dianprawira@untan.ac.id", foto: "pakdian.jpg" },
+        { nama: "Ilhamsyah, S.Si., M.Cs", keahlian: "Inteligensi Bisnis", email: "ilhamsyah@untan.ac.id", foto: "pakilham.jpg" },
+        { nama: "Syahru Rahmayuda, S.Kom., M.Kom", keahlian: "Data Science", email: "syhrurhmyd@untan.ac.id", foto: "paksyahru.jpg" },
+        { nama: "Ferdy Febriyanto, S.Kom., M.Kom", keahlian: "Pemrograman Web", email: "ferdyfbrnt@untan.ac.id", foto: "pakferdy.jpg" }
+    ];
+
+    const dataPrestasi = [
+        { judul: "Finalis Top 5 National Business Plan", img: "fotosatu.jpg", tag: "Nasional" },
+        { judul: "Top 3 Champion Untan Startup Festival", img: "fotodua.jpg", tag: "Regional" },
+        { judul: "Juara 3 Statistics Essay Competition", img: "fototiga.jpg", tag: "Nasional" },
+        { judul: "Internasional Credit Transfer Grantee", img: "fotoempat.jpeg", tag: "Internasional" }
+    ];
+    
+    const dataShowcase = [
+        { judul: "SIMTA (Sistem Monitoring Tugas Akhir)", img: "simta.jpg", tag: "Web App" },
+        { judul: "Smart Trash (IoT Waste Management)", img: "smart.jpg", tag: "IoT" }
+    ];
+
+    const dataKurikulum = [
+      { 
+        id: 1, 
+        title: "Semester 1", 
+        sks: 21, 
+        matkul: "Pengantar Sistem Informasi, Algoritma & Pemrograman Dasar, Matematika Diskrit, Konsep Bisnis & Manajemen, Bahasa Inggris, Pendidikan Agama, Pancasila" 
+      },
+      { 
+        id: 2, 
+        title: "Semester 2", 
+        sks: 22, 
+        matkul: "Struktur Data & Algoritma, Sistem Basis Data, Arsitektur & Organisasi Komputer, Statistika & Probabilitas, Pemrograman Berorientasi Objek (PBO), Sistem Operasi" 
+      },
+      { 
+        id: 3, 
+        title: "Semester 3", 
+        sks: 24, 
+        matkul: "Analisis & Perancangan Sistem, Pemrograman Web Dasar, Jaringan Komputer, Interaksi Manusia & Komputer (IMK), Manajemen Basis Data Lanjut, Akuntansi Dasar" 
+      },
+      { 
+        id: 4, 
+        title: "Semester 4", 
+        sks: 23, 
+        matkul: "Manajemen Proyek Sistem Informasi, Pemrograman Web Lanjut, Pemrograman Mobile, Perencanaan Sumber Daya Perusahaan (ERP), Keamanan Sistem Informasi, Riset Operasi" 
+      },
+      { 
+        id: 5, 
+        title: "Semester 5", 
+        sks: 22, 
+        matkul: "Business Intelligence & Data Warehouse, Audit Sistem Informasi, Manajemen Hubungan Pelanggan (CRM), Pengujian Perangkat Lunak (QA), Etika Profesi IT, Metodologi Penelitian" 
+      },
+      { 
+        id: 6, 
+        title: "Semester 6", 
+        sks: 20, 
+        matkul: "Perencanaan Strategis SI, Tata Kelola TI (IT Governance), Technopreneurship, Kerja Praktik (Magang), Mata Kuliah Pilihan 1 (Data Mining), Mata Kuliah Pilihan 2 (Cloud Computing)" 
+      }
+    ];
+    
+    const dataLayanan = [
+        { judul: "Pedoman Akademik 2025", file: "#" },
+        { judul: "Template Laporan PKL", file: "#" },
+        { judul: "Form Pengajuan Surat Aktif", file: "#" }
+    ];
+    
+    const dataFAQ = [
+        { q: "Apa syarat masuk jurusan ini?", a: "Lulus seleksi SNBP, SNBT, atau Mandiri UNTAN dengan latar belakang SMA/SMK/MA." },
+        { q: "Bagaimana prospek kerjanya?", a: "Sangat luas, mulai dari Software Developer, Data Analyst, hingga IT Consultant." },
+        { q: "Apakah ada program magang?", a: "Ya, tersedia program PKL wajib dan magang Merdeka Belajar (MBKM)." }
+    ];
+    
+    const contentArea = document.getElementById("content-area");
+    let isHomePageRendered = false;
+
+    function clearContent() {
+      contentArea.innerHTML = "";
+    }
+    
+    function setActiveMenu(activeMenuId) {
+        document.querySelectorAll("header nav ul li a").forEach(link => link.classList.remove("active"));
+        document.getElementById(activeMenuId).classList.add("active");
+    }
+
+    function renderHomePage() {
+        clearContent();
+        
+        const homePrestasi = dataPrestasi.slice(0, 3).map(item => `
+            <div class="card">
+                <img src="${item.img}" alt="${item.judul}">
+                <div class="card-content">
+                    <span class="tag">${item.tag}</span>
+                    <h3>${item.judul}</h3>
+                </div>
+            </div>
+        `).join('');
+
+        contentArea.innerHTML = `
+            <section id="beranda" class="section-hero">
+                <div class="container">
+                    <h1>Sistem Informasi UNTAN</h1>
+                    <p>Membangun Masa Depan Digital dengan Integritas dan Inovasi</p>
+                    <div style="margin-top: 2rem;">
+                        <a href="#profil" class="btn btn-accent" onclick="document.getElementById('profil').scrollIntoView()">Jelajahi Profil</a>
+                        <a href="#kontak" class="btn" style="background: transparent; border: 2px solid white; margin-left: 10px;">Hubungi Kami</a>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="profil">
+                <div class="container">
+                    <div class="section-title-wrapper">
+                        <h2>Profil Jurusan</h2>
+                        <p class="section-subtitle">Mengenal lebih dekat visi, misi, dan sejarah perjalanan kami.</p>
+                    </div>
+                    
+                    <div class="profil-tabs">
+                        <button class="tab-btn active" onclick="openTab(event, 'visi-misi')">Visi & Misi</button>
+                        <button class="tab-btn" onclick="openTab(event, 'sejarah')">Sejarah</button>
+                        <button class="tab-btn" onclick="openTab(event, 'lulusan')">Profil Lulusan</button>
+                    </div>
+                    
+                    <div id="visi-misi" class="tab-content active">
+                        <div style="max-width: 800px; margin: 0 auto;">
+                            <h3 style="color:var(--color-primary);">Visi</h3>
+                            <p style="font-style: italic; font-size: 1.1rem; border-left: 4px solid var(--color-accent); padding-left: 20px;">"Menjadi program studi yang unggul dalam bidang sistem informasi dan diakui secara nasional serta internasional, yang berfokus pada pengembangan solusi teknologi informasi inovatif untuk bisnis"</p>
+                            <hr style="margin: 40px 0; border-color: #eee;">
+                            <h3 style="color:var(--color-primary);">Misi</h3>
+                            <ul style="padding-left: 20px; line-height: 2;">
+                                <li>Mengembangkan dan mengimplementasikan program pendidikan di bidang sistem informasi yang inovatif dengan menyesuaikan perkembangan zaman.</li>
+                                <li>Melaksanakan penelitian dalam bidang sistem informasi yang berfokus pada lingkungan tropis dan mampu berkompetisi sacara nasional dan internasional.</li>
+                                <li>Memberikan niai dan kontribusi berupa kegiatan pengabdian dalam inovasi di bidang Sistem Informasi kepada pemerintah, industri ,dan masyarakat.</li>
+                                <li>Menjalin kemitraan dengan pemerintah industri maupun institus lainnya pada bidang sistem informasi untuk mendukung kegiatan Tridhatma Perguruan Tinggi.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div id="sejarah" class="tab-content">
+                        <div style="max-width: 800px; margin: 0 auto;">
+                            <h3>Jejak Langkah Berdirinya Kami</h3>
+                            <p>Program Studi Sistem Informasi (Sisfo) di Universitas Tanjungpura resmi didirikan pada tanggal 19 Mei 2014 berdasarkan Keputusan Menteri Nomor: 442/E.E2/DT/2014.</p>
+                            <p>Kami mulai menerima mahasiswa baru pada tahun akademik 2014/2015. Sejak saat itu, kami terus berkembang menjadi salah satu prodi favorit di Kalimantan Barat dengan ratusan lulusan yang telah berkarya di berbagai sektor.</p>
+                        </div>
+                    </div>
+                    
+                    <div id="lulusan" class="tab-content">
+                        <div style="max-width: 800px; margin: 0 auto;">
+                            <h3>Kompetensi Lulusan</h3>
+                            <p>Menguasai ekosistem digital dan membuka pintu menuju ribuan peluang karir di perusahaan </p>
+                            <ul style="padding-left: 20px; line-height: 2;">
+                                <li><strong>Technical Skills:</strong> Pemrograman (Web/Mobile), Database Management, Jaringan Komputer.</li>
+                                <li><strong>Analytical Skills:</strong> Analisis Sistem, Data Science, Business Intelligence.</li>
+                                <li><strong>Soft Skills:</strong> Komunikasi Efektif, Kepemimpinan, Manajemen Proyek Agile.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="prospek-kerja" style="background-color: white;">
+                <div class="container">
+                    <div class="section-title-wrapper">
+                        <h2>Prospek Karir</h2>
+                        <p class="section-subtitle">Peluang karir luas menanti lulusan Sistem Informasi di era digital 4.0! </p>
+                    </div>
+                    <div class="card-grid-4">
+                        <div class="card prospek-card">
+                            <div class="card-content">
+                                <div class="prospek-card-icon">📊</div>
+                                <h3>System Analyst</h3>
+                                <p>Menjadi jembatan strategis antara kebutuhan bisnis dan tim teknis dengan merancang alur sistem cerdas yang menjadi solusi tepat guna bagi tantangan perusahaan.</p>
+                            </div>
+                        </div>
+                        <div class="card prospek-card">
+                            <div class="card-content">
+                                <div class="prospek-card-icon">💻</div>
+                                <h3>Programmer</h3>
+                                <p>Mewujudkan rancangan sistem menjadi aplikasi nyata dengan membangun solusi berbasis web dan mobile yang berkinerja tinggi untuk meningkatkan efisiensi operasional bisnis.</p>
+                            </div>
+                        </div>
+                        <div class="card prospek-card">
+                            <div class="card-content">
+                                <div class="prospek-card-icon">🚀</div>
+                                <h3>UI/UX Designer</h3>
+                                <p>Menciptakan pengalaman pengguna yang istimewa dengan membangun estetika visual dan kemudahan interaksi untuk menghasilkan aplikasi yang tidak hanya canggih, tapi juga nyaman digunakan bagi pengguna.</p>
+                            </div>
+                        </div>
+                        <div class="card prospek-card">
+                            <div class="card-content">
+                                <div class="prospek-card-icon">📈</div>
+                                <h3>Data Analyst</h3>
+                                <p>Mengubah data mentah yang nantinya akan menjadi insight berbasis data yang krusial bagi manajemen dalam mengambil keputusan bisnis strategis</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="prestasi-home">
+                <div class="container">
+                    <div class="section-title-wrapper">
+                        <h2>Prestasi Terkini</h2>
+                        <a href="#" onclick="renderPrestasiPage(); return false;" style="font-weight:600; color: var(--color-accent);">Lihat Semua →</a>
+                    </div>
+                    <div class="card-grid">
+                        ${homePrestasi}
+                    </div>
+                </div>
+            </section>
+            
+            <section id="hmsi">
+                <div class="container">
+                    <h2>Bergabung dengan HMSI</h2>
+                    <p>Kembangkan potensi diri, kepemimpinan, dan jaringanmu bersama Himpunan Mahasiswa Sistem Informasi.</p>
+                    <a href="https://www.instagram.com/hmsi_fmipauntan/" target="_blank" class="btn btn-accent">Kunjungi Instagram Kami</a>
+                </div>
+            </section>
+            
+            <section id="kontak" style="background-color: white;">
+                <div class="container">
+                    <div class="section-title-wrapper">
+                        <h2>Hubungi Kami</h2>
+                    </div>
+                    <div class="kontak-layout">
+                        <div class="form-box">
+                            <h3>Tinggalkan Pesan</h3>
+                            <form id="kontakForm">
+                                <div class="form-group"><label>Nama</label><input type="text" required></div>
+                                <div class="form-group"><label>Email</label><input type="email" required></div>
+                                <div class="form-group"><label>Pesan</label><textarea rows="4" required></textarea></div>
+                                <button type="submit" class="btn">Kirim</button>
+                            </form>
+                        </div>
+                        <div>
+                            <div class="kontak-info">
+                                <h3>Gedung Baru FMIPA Universitas Tanjungpura</h3>
+                                <p style="margin-bottom: 15px; font-size: 1.1rem;">Jl. Profesor Dokter H. Hadari Nawawi, Bansir Laut, Kec. Pontianak Tenggara, Kota Pontianak, Kalimantan Barat 78115</p>
+                                <p style="margin-bottom: 15px;"><strong>Email:</strong> info@si.untan.ac.id</p>
+                                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3989.817951542637!2d109.34444431475344!3d-0.057777999958275!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e1d599bd431c267%3A0x403703922d350!2sUniversitas%20Tanjungpura!5e0!3m2!1sid!2sid!4v1629780000000!5m2!1sid!2sid" width="100%" height="250" style="border:0; border-radius:16px; box-shadow: var(--shadow-md);" allowfullscreen="" loading="lazy"></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        `;
+        isHomePageRendered = true;
+    }
+
+    window.openTab = function(evt, tabName) {
+        var i, tabcontent, tablinks;
+        tabcontent = document.getElementsByClassName("tab-content");
+        for (i = 0; i < tabcontent.length; i++) {
+            tabcontent[i].style.display = "none";
+            tabcontent[i].classList.remove('active');
+        }
+        tablinks = document.getElementsByClassName("tab-btn");
+        for (i = 0; i < tablinks.length; i++) {
+            tablinks[i].className = tablinks[i].className.replace(" active", "");
+        }
+        document.getElementById(tabName).style.display = "block";
+        setTimeout(() => document.getElementById(tabName).classList.add('active'), 10);
+        evt.currentTarget.className += " active";
+    }
+
+    // --- [DIGANTI] FUNGSI RENDER KURIKULUM (TAMPILAN KOTAK/GRID) ---
+    function renderKurikulumPage() {
+        clearContent(); isHomePageRendered = false;
+        
+        // Menggunakan map untuk membuat Card item per semester
+        const kurikulumHTML = dataKurikulum.map(k => {
+            // Memecah string matkul menjadi list (bullet points) agar rapi
+            const matkulList = k.matkul.split(',').map(m => `<li style="margin-bottom:5px;">${m.trim()}</li>`).join('');
+            
+            return `
+            <div class="card" style="align-items: flex-start;">
+                <div class="card-content" style="width: 100%;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px; border-bottom: 2px solid var(--color-border); padding-bottom:10px;">
+                        <h3 style="margin:0; color:var(--color-primary);">${k.title}</h3>
+                        <span class="tag" style="margin:0;">${k.sks} SKS</span>
+                    </div>
+                    <ul style="padding-left: 20px; margin:0; font-size: 0.9rem; color: var(--color-text-body);">
+                        ${matkulList}
+                    </ul>
+                </div>
+            </div>
+            `;
+        }).join('');
+
+        contentArea.innerHTML = `
+            <section>
+                <div class="container">
+                    <div class="section-title-wrapper">
+                        <h2>Kurikulum & Sebaran Mata Kuliah</h2>
+                        <p class="section-subtitle">Struktur kurikulum komprehensif untuk mencetak lulusan kompeten.</p>
+                    </div>
+                    <div class="card-grid" style="grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));">
+                        ${kurikulumHTML}
+                    </div>
+                </div>
+            </section>`;
+    }
+
+    function renderDosenPage() {
+        clearContent(); isHomePageRendered = false;
+        contentArea.innerHTML = `
+            <section><div class="container">
+                <div class="section-title-wrapper"><h2>Dosen Pengajar</h2></div>
+                <div class="card-grid">${dataDosen.map(d => `
+                    <div class="card dosen-card">
+                        <div class="card-content">
+                            <img src="${d.foto}" class="dosen-foto">
+                            <span class="dosen-keahlian">${d.keahlian}</span>
+                            <h3>${d.nama}</h3>
+                            <a href="mailto:${d.email}" class="dosen-email">${d.email}</a>
+                        </div>
+                    </div>
+                `).join('')}</div>
+            </div></section>`;
+    }
+
+    function renderPrestasiPage() {
+        clearContent(); isHomePageRendered = false;
+        contentArea.innerHTML = `
+            <section><div class="container">
+                <div class="section-title-wrapper"><h2>Semua Prestasi</h2></div>
+                <div class="card-grid">${dataPrestasi.map(p => `
+                    <div class="card"><img src="${p.img}"><div class="card-content"><span class="tag">${p.tag}</span><h3>${p.judul}</h3></div></div>
+                `).join('')}</div>
+            </div></section>
+            <section style="background:#fff;"><div class="container">
+                <div class="section-title-wrapper"><h2>Showcase Project</h2></div>
+                <div class="card-grid">${dataShowcase.map(s => `
+                    <div class="card"><img src="${s.img}"><div class="card-content"><span class="tag">${s.tag}</span><h3>${s.judul}</h3></div></div>
+                `).join('')}</div>
+            </div></section>`;
+    }
+
+    document.querySelectorAll('header nav a').forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            const id = this.id;
+            setActiveMenu(id);
+            
+            if (id === 'menu-beranda' || id === 'menu-profil' || id === 'menu-kontak') {
+                if (!isHomePageRendered) renderHomePage();
+                const target = id === 'menu-beranda' ? 'beranda' : (id === 'menu-profil' ? 'profil' : 'kontak');
+                setTimeout(() => document.getElementById(target).scrollIntoView({behavior:'smooth'}), 100);
+            } else if (id === 'menu-kurikulum') renderKurikulumPage();
+            else if (id === 'menu-dosen') renderDosenPage();
+            else if (id === 'menu-prestasi') renderPrestasiPage();
+        });
+    });
+
+    renderHomePage();
+  </script>
+</body>
+</html>
